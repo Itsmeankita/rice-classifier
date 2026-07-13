@@ -1,56 +1,131 @@
-# Welcome to your Expo app 👋
+# 🌾 Annapurna AI - Rice Classifier
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+> AI-powered Rice Grain Classification System developed during my Research Internship at **Indian Institute of Technology (BHU), Varanasi**.
 
-## Get started
+## 📌 Overview
 
-1. Install dependencies
+Annapurna AI is an intelligent rice grain classification system that uses **Deep Learning** and **Computer Vision** to identify rice varieties from grain images. The project was developed during my research internship at **IIT (BHU) Varanasi** under the guidance of **Dr. Indra Deep Mastan**.
 
-   ```bash
-   npm install
-   ```
+The system includes a trained deep learning model, a Flask REST API backend, and a React Native mobile application for real-time predictions.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## ✨ Features
 
-In the output, you'll find options to open the app in a
+- 🌾 Classifies multiple rice varieties using Deep Learning
+- 🤖 AI-powered prediction
+- 📷 Image preprocessing and augmentation
+- ⚡ Flask REST API backend
+- 📱 Cross-platform React Native mobile application
+- 📊 Fast and accurate predictions
+- 🧠 Built using Computer Vision techniques
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+# 🛠 Tech Stack
 
-## Get a fresh project
+### AI / ML
+- Python
+- PyTorch
+- Computer Vision
+- Deep Learning
 
-When you're ready, run:
+### Backend
+- Flask
+- REST API
 
-```bash
-npm run reset-project
+### Mobile
+- React Native
+- Expo
+
+### Tools
+- Git
+- GitHub
+- VS Code
+
+---
+
+# 📂 Project Structure
+
+```text
+rice-classifier/
+├── assets/
+├── scripts/
+├── src/
+├── README.md
+├── package.json
+├── tsconfig.json
+└── LICENSE
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-### Other setup steps
+# 🚀 Getting Started
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Clone Repository
 
-## Learn more
+```bash
+git clone https://github.com/Itsmeankita/rice-classifier.git
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Install Dependencies
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm install
+```
 
-## Join the community
+## Run Project
 
-Join our community of developers creating universal apps.
+```bash
+npx expo start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+
+# 🎯 Internship Details
+
+**Research Internship**
+
+📍 Indian Institute of Technology (BHU), Varanasi
+
+🏢 Visual Computing and Analytics (VCA) Lab
+
+👨‍🏫 Supervisor:
+Dr. Indra Deep Mastan
+
+📅 Duration:
+May 2026 – July 2026
+
+---
+
+# 📈 Project Highlights
+
+- Developed an AI-based Rice Grain Classification System.
+- Performed image preprocessing and model training.
+- Built REST APIs using Flask.
+- Developed a React Native mobile application.
+- Integrated AI models into a real-world application.
+- Worked on Machine Learning, Deep Learning and Computer Vision.
+
+---
+
+# 🎓 Author
+
+## Ankita Kumari
+
+🎓 Final Year B.Tech Computer Science & Engineering
+
+💻 AI/ML | Full Stack Developer
+
+📧 Email:
+ankita879731@gmail.com
+
+🔗 LinkedIn:
+https://www.linkedin.com/in/ankita-kumari-9540b5322
+
+🐙 GitHub:
+https://github.com/Itsmeankita
+
+---
+
+⭐ If you like this project, don't forget to give it a Star.
