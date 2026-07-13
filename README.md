@@ -1,131 +1,155 @@
-# 🌾 Annapurna AI - Rice Classifier
+# 🌾 Annapurna AI — Rice Grain Classification System
 
-> AI-powered Rice Grain Classification System developed during my Research Internship at **Indian Institute of Technology (BHU), Varanasi**.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10-blue?logo=python" />
+  <img src="https://img.shields.io/badge/PyTorch-DeepLearning-orange?logo=pytorch" />
+  <img src="https://img.shields.io/badge/Flask-REST%20API-black?logo=flask" />
+  <img src="https://img.shields.io/badge/React%20Native-Expo-61DAFB?logo=react" />
+  <img src="https://img.shields.io/badge/License-MIT-green" />
+</p>
+
+> An AI-powered Rice Grain Classification System built using Deep Learning and Computer Vision, developed during a Research Internship at the **Indian Institute of Technology (BHU), Varanasi**.
+
+---
 
 ## 📌 Overview
 
-Annapurna AI is an intelligent rice grain classification system that uses **Deep Learning** and **Computer Vision** to identify rice varieties from grain images. The project was developed during my research internship at **IIT (BHU) Varanasi** under the guidance of **Dr. Indra Deep Mastan**.
+**Annapurna AI** identifies rice grain varieties from images using a trained deep learning model. The project combines a **PyTorch-based image classifier**, a **Flask REST API** backend for inference, and a **React Native (Expo)** mobile app for real-time, on-device predictions.
 
-The system includes a trained deep learning model, a Flask REST API backend, and a React Native mobile application for real-time predictions.
+This project was built during a Research Internship at the **Visual Computing and Analytics (VCA) Lab, IIT (BHU) Varanasi**, under the guidance of **Dr. Indra Deep Mastan**.
 
 ---
 
 ## ✨ Features
 
-- 🌾 Classifies multiple rice varieties using Deep Learning
-- 🤖 AI-powered prediction
-- 📷 Image preprocessing and augmentation
-- ⚡ Flask REST API backend
-- 📱 Cross-platform React Native mobile application
-- 📊 Fast and accurate predictions
-- 🧠 Built using Computer Vision techniques
+- 🌾 Classifies multiple rice varieties from grain images
+- 🧠 Deep learning model built with PyTorch
+- 📷 Image preprocessing & data augmentation pipeline
+- ⚡ Flask REST API for serving model predictions
+- 📱 Cross-platform mobile app (iOS/Android/Web) built with React Native + Expo
+- 📊 Real-time inference with confidence scores
 
 ---
 
-# 🛠 Tech Stack
+## 🖼️ Demo
 
-### AI / ML
-- Python
-- PyTorch
-- Computer Vision
-- Deep Learning
-
-### Backend
-- Flask
-- REST API
-
-### Mobile
-- React Native
-- Expo
-
-### Tools
-- Git
-- GitHub
-- VS Code
+<!--
+  Add screenshots or a screen-recording GIF here once available, e.g.:
+  ![App Demo](assets/demo.gif)
+  ![Screenshot 1](assets/screenshot-home.png)
+-->
+*Screenshots and a demo GIF coming soon — see [Roadmap](#-roadmap).*
 
 ---
 
-# 📂 Project Structure
+## 🛠 Tech Stack
 
-```text
+| Layer        | Technology                          |
+|--------------|--------------------------------------|
+| AI / ML      | Python, PyTorch, NumPy, OpenCV       |
+| Backend      | Flask, REST API                      |
+| Mobile App   | React Native, Expo, TypeScript       |
+| Tooling      | Git, GitHub, VS Code                 |
+
+---
+
+## 📂 Project Structure
+
+```
 rice-classifier/
-├── assets/
-├── scripts/
-├── src/
-├── README.md
+├── assets/            # Images, icons, and static assets
+├── scripts/           # Utility / setup scripts
+├── src/                # React Native app source code
+│   └── app/            # Screens and app entry points
+├── model/              # (Add) PyTorch model + training code
+├── server/             # (Add) Flask REST API backend
+├── app.json
 ├── package.json
 ├── tsconfig.json
-└── LICENSE
+├── LICENSE
+└── README.md
 ```
+
+> **Note:** The model training code and Flask API are being organized into this repository — see [Roadmap](#-roadmap).
 
 ---
 
-# 🚀 Getting Started
+## 🚀 Getting Started
 
-## Clone Repository
+### Prerequisites
+- Node.js (v18+) and npm
+- Python 3.10+ (for the ML backend)
+- Expo CLI (`npm install -g expo-cli`)
 
+### Clone the repository
 ```bash
 git clone https://github.com/Itsmeankita/rice-classifier.git
+cd rice-classifier
 ```
 
-## Install Dependencies
-
+### Run the mobile app
 ```bash
 npm install
-```
-
-## Run Project
-
-```bash
 npx expo start
 ```
 
----
-
-# 🎯 Internship Details
-
-**Research Internship**
-
-📍 Indian Institute of Technology (BHU), Varanasi
-
-🏢 Visual Computing and Analytics (VCA) Lab
-
-👨‍🏫 Supervisor:
-Dr. Indra Deep Mastan
-
-📅 Duration:
-May 2026 – July 2026
+### Run the backend (once added)
+```bash
+cd server
+pip install -r requirements.txt
+python app.py
+```
 
 ---
 
-# 📈 Project Highlights
+## 🎯 Research Internship Context
 
-- Developed an AI-based Rice Grain Classification System.
-- Performed image preprocessing and model training.
-- Built REST APIs using Flask.
-- Developed a React Native mobile application.
-- Integrated AI models into a real-world application.
-- Worked on Machine Learning, Deep Learning and Computer Vision.
-
----
-
-# 🎓 Author
-
-## Ankita Kumari
-
-🎓 Final Year B.Tech Computer Science & Engineering
-
-💻 AI/ML | Full Stack Developer
-
-📧 Email:
-ankita879731@gmail.com
-
-🔗 LinkedIn:
-https://www.linkedin.com/in/ankita-kumari-9540b5322
-
-🐙 GitHub:
-https://github.com/Itsmeankita
+| | |
+|---|---|
+| 📍 **Institution** | Indian Institute of Technology (BHU), Varanasi |
+| 🏢 **Lab** | Visual Computing and Analytics (VCA) Lab |
+| 👨‍🏫 **Supervisor** | Dr. Indra Deep Mastan |
+| 📅 **Duration** | May 2026 – July 2026 |
 
 ---
 
-⭐ If you like this project, don't forget to give it a Star.
+## 📈 Key Contributions
+
+- Designed and trained a deep learning model for rice grain classification
+- Built an image preprocessing and augmentation pipeline
+- Developed a Flask REST API to serve model predictions
+- Built a cross-platform React Native mobile app for real-time use
+- Integrated the trained AI model into a working, end-to-end application
+
+---
+
+## 🗺 Roadmap
+
+- [ ] Add PyTorch model training code (`model/`)
+- [ ] Add Flask backend API code (`server/`)
+- [ ] Add `requirements.txt` for Python dependencies
+- [ ] Add dataset details / sample images
+- [ ] Add demo GIF and screenshots
+- [ ] Add unit tests for API and model inference
+- [ ] Deploy backend (e.g., Render/Railway) and link a live demo
+
+---
+
+## 🎓 Author
+
+**Ankita Kumari**
+Final Year B.Tech, Computer Science & Engineering
+
+- 📧 Email: ankita879731@gmail.com
+- 🔗 LinkedIn: [ankita-kumari-9540b5322](https://www.linkedin.com/in/ankita-kumari-9540b5322)
+- 🐙 GitHub: [@Itsmeankita](https://github.com/Itsmeankita)
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
