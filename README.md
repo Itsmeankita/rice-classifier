@@ -2,9 +2,10 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10-blue?logo=python" />
-  <img src="https://img.shields.io/badge/PyTorch-DeepLearning-orange?logo=pytorch" />
-  <img src="https://img.shields.io/badge/Flask-REST%20API-black?logo=flask" />
+  <img src="https://img.shields.io/badge/PyTorch-ConvNeXt--Tiny-orange?logo=pytorch" />
+  <img src="https://img.shields.io/badge/FastAPI-REST%20API-009688?logo=fastapi" />
   <img src="https://img.shields.io/badge/React%20Native-Expo-61DAFB?logo=react" />
+  <img src="https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20Web-lightgrey" />
   <img src="https://img.shields.io/badge/License-MIT-green" />
 </p>
 
@@ -14,42 +15,47 @@
 
 ## 📌 Overview
 
-**Annapurna AI** identifies rice grain varieties from images using a trained deep learning model. The project combines a **PyTorch-based image classifier**, a **Flask REST API** backend for inference, and a **React Native (Expo)** mobile app for real-time, on-device predictions.
+**Annapurna AI** identifies **19 rice grain varieties** from a single photograph using a fine-tuned **ConvNeXt-Tiny** deep learning model. The project combines:
 
-This project was built during a Research Internship at the **Visual Computing and Analytics (VCA) Lab, IIT (BHU) Varanasi**, under the guidance of **Dr. Indra Deep Mastan**.
+- a **PyTorch** image classifier (~95.75% validation accuracy),
+- a **FastAPI** REST backend that serves predictions in real time, and
+- a single **React Native (Expo)** codebase that runs identically on **Android, iOS, and the web**.
+
+This project was built during a Research Internship at the **Visual Computing and Analytics (VCA) Lab, IIT (BHU) Varanasi**, under the guidance of **Dr. Indra Deep Mastan**, with support from PhD scholar **Avanish Pratap Singh**.
+
+---
+
+## 🎥 Live Demo
+
+A recorded walkthrough will be linked here shortly. In the meantime, the app can be demonstrated live on request, or you can run it yourself in under 2 minutes — see [Getting Started](#-getting-started) below.
+
+<!-- Once recorded, replace this line with: [▶ Watch the demo](YOUR_VIDEO_LINK_HERE) -->
 
 ---
 
 ## ✨ Features
 
-- 🌾 Classifies multiple rice varieties from grain images
-- 🧠 Deep learning model built with PyTorch
-- 📷 Image preprocessing & data augmentation pipeline
-- ⚡ Flask REST API for serving model predictions
-- 📱 Cross-platform mobile app (iOS/Android/Web) built with React Native + Expo
-- 📊 Real-time inference with confidence scores
-
----
-
-## 🖼️ Demo
-
-<!--
-  Add screenshots or a screen-recording GIF here once available, e.g.:
-  ![App Demo](assets/demo.gif)
-  ![Screenshot 1](assets/screenshot-home.png)
--->
-*Screenshots and a demo GIF coming soon — see [Roadmap](#-roadmap).*
+- 🌾 **19-class rice varietal classification** from a single grain image
+- 📷 **Gallery, Camera, and Batch upload** — classify multiple samples in one go
+- ⚡ **Real-time inference** with a visual Scan → Upload → Blob → Inference → Result pipeline
+- 🎯 **Confidence-threshold flagging** — low-confidence predictions are marked for manual review instead of being silently accepted
+- 📖 **Class Registry** — a searchable, filterable catalogue of all 19 varietals with details and live sample counts
+- 📊 **Insights dashboard** — 7-day activity chart, confidence-score histogram, and variety-distribution breakdown, computed entirely on-device
+- 🕘 **History** — a date-grouped, collapsible log of every scan, with a shareable text report export
+- 🌗 **Dark mode** and a **Hindi / English** label toggle
+- 📱 **One codebase, three platforms** — Android, iOS, and Web, including in-browser image classification
 
 ---
 
 ## 🛠 Tech Stack
 
-| Layer        | Technology                          |
-|--------------|--------------------------------------|
-| AI / ML      | Python, PyTorch, NumPy, OpenCV       |
-| Backend      | Flask, REST API                      |
-| Mobile App   | React Native, Expo, TypeScript       |
-| Tooling      | Git, GitHub, VS Code                 |
+| Layer         | Technology                                             |
+|---------------|---------------------------------------------------------|
+| Model         | Python, PyTorch, ConvNeXt-Tiny (transfer learning)      |
+| Backend       | FastAPI, Uvicorn, REST API                               |
+| Frontend      | React Native, Expo Router, TypeScript                    |
+| Persistence   | AsyncStorage (on-device history, settings, registry)     |
+| Tooling       | Git, GitHub, VS Code                                     |
 
 ---
 
@@ -57,12 +63,16 @@ This project was built during a Research Internship at the **Visual Computing an
 
 ```
 rice-classifier/
-├── assets/            # Images, icons, and static assets
-├── scripts/           # Utility / setup scripts
-├── src/                # React Native app source code
-│   └── app/            # Screens and app entry points
-├── model/              # (Add) PyTorch model + training code
-├── server/             # (Add) Flask REST API backend
+├── src/
+│   └── app/
+│       ├── index.tsx          # Main screen — Scan, Registry, Insights, History, About, Settings
+│       ├── explore.tsx
+│       └── _layout.tsx
+├── assets/                    # Images and static assets
+├── scripts/                   # Utility / setup scripts
+├── rice-model-server/         # FastAPI inference backend
+│   ├── server.py              # /health and /predict endpoints
+│   └── requirements.txt       # Python dependencies (PyTorch, FastAPI, etc.)
 ├── app.json
 ├── package.json
 ├── tsconfig.json
@@ -70,7 +80,7 @@ rice-classifier/
 └── README.md
 ```
 
-> **Note:** The model training code and Flask API are being organized into this repository — see [Roadmap](#-roadmap).
+> **Note:** The trained model checkpoint (`.pth`, ~106 MB) is not committed to this repository due to GitHub's 100 MB file-size limit. It is available on request / via the linked Drive folder (to be added).
 
 ---
 
@@ -78,27 +88,58 @@ rice-classifier/
 
 ### Prerequisites
 - Node.js (v18+) and npm
-- Python 3.10+ (for the ML backend)
-- Expo CLI (`npm install -g expo-cli`)
+- Python 3.10+ (for the inference backend)
+- Expo Go app (for testing on a physical phone)
 
-### Clone the repository
+### 1. Clone the repository
 ```bash
 git clone https://github.com/Itsmeankita/rice-classifier.git
 cd rice-classifier
 ```
 
-### Run the mobile app
+### 2. Run the backend
 ```bash
+cd rice-model-server
+python -m venv venv
+venv\Scripts\activate        # on Windows
+pip install -r requirements.txt
+uvicorn server:app --host 0.0.0.0 --port 8000
+```
+
+### 3. Run the app (in a new terminal)
+```bash
+cd rice-classifier
 npm install
 npx expo start
 ```
+Press `w` to open it in a browser, or scan the QR code with the **Expo Go** app on your phone (make sure your phone and computer are on the same Wi-Fi network).
 
-### Run the backend (once added)
-```bash
-cd server
-pip install -r requirements.txt
-python app.py
-```
+### 4. Point the app at your backend
+Open the **Settings** tab in the app and set the **Server URL**:
+- On the web build: `http://localhost:8000/predict`
+- On a phone: `http://<your-computer's-LAN-IP>:8000/predict` (find it with `ipconfig` on Windows)
+
+---
+
+## 🧠 Model Details
+
+| | |
+|---|---|
+| **Architecture** | ConvNeXt-Tiny, fine-tuned via transfer learning |
+| **Classes** | 19 rice varietals (Basmati, Aromatic, Hybrid, Non-basmati, and Traditional categories) |
+| **Input** | 224×224, ImageNet-standard normalization |
+| **Validation accuracy** | ~95.75% |
+| **Serving** | FastAPI `/predict` endpoint, ranked top-5 predictions with confidence scores |
+
+Misclassifications concentrate almost entirely between visually similar varietals (e.g. PUSA 1121 and Sugandha), which is expected in fine-grained visual classification — the app's confidence-threshold feature is the deliberate safeguard for exactly this case.
+
+---
+
+## 🔧 Engineering Highlights
+
+- **Cross-platform image upload** — Expo's web and native runtimes need different `FormData` shapes; the app detects the platform and constructs the correct payload for each, without duplicating the codebase.
+- **Network-aware connection handling** — one-tap presets for "Laptop (localhost)" vs. "Phone (Wi-Fi)", plus an automatic fallback to `localhost` on web if the configured address is unreachable.
+- **On-device analytics** — all history, registry, and insight charts are computed from `AsyncStorage` data with no separate analytics backend required.
 
 ---
 
@@ -109,29 +150,27 @@ python app.py
 | 📍 **Institution** | Indian Institute of Technology (BHU), Varanasi |
 | 🏢 **Lab** | Visual Computing and Analytics (VCA) Lab |
 | 👨‍🏫 **Supervisor** | Dr. Indra Deep Mastan |
+| 🧪 **Research Scholar** | Avanish Pratap Singh (PhD) |
 | 📅 **Duration** | May 2026 – July 2026 |
 
 ---
 
 ## 📈 Key Contributions
 
-- Designed and trained a deep learning model for rice grain classification
-- Built an image preprocessing and augmentation pipeline
-- Developed a Flask REST API to serve model predictions
-- Built a cross-platform React Native mobile app for real-time use
-- Integrated the trained AI model into a working, end-to-end application
+- Fine-tuned a ConvNeXt-Tiny model for 19-class rice varietal classification (~95.75% validation accuracy)
+- Designed and served a FastAPI inference backend with health-check and prediction endpoints
+- Built a single React Native / Expo codebase running on Android, iOS, and Web
+- Implemented confidence-threshold review flagging, batch classification, and on-device analytics
+- Resolved cross-platform FormData and network-configuration issues to make the same build work reliably on both mobile and web
 
 ---
 
 ## 🗺 Roadmap
 
-- [ ] Add PyTorch model training code (`model/`)
-- [ ] Add Flask backend API code (`server/`)
-- [ ] Add `requirements.txt` for Python dependencies
-- [ ] Add dataset details / sample images
-- [ ] Add demo GIF and screenshots
-- [ ] Add unit tests for API and model inference
-- [ ] Deploy backend (e.g., Render/Railway) and link a live demo
+- [ ] Host the trained model checkpoint on Google Drive and link it here
+- [ ] Record and link a demo video
+- [ ] Explore multi-angle capture (inspired by MANTA, CVPR 2025) to improve accuracy on visually similar varietals
+- [ ] Add automated tests for the inference API
 
 ---
 
