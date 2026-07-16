@@ -1,56 +1,155 @@
-# Welcome to your Expo app 👋
+# 🌾 Annapurna AI — Rice Grain Classification System
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10-blue?logo=python" />
+  <img src="https://img.shields.io/badge/PyTorch-DeepLearning-orange?logo=pytorch" />
+  <img src="https://img.shields.io/badge/Flask-REST%20API-black?logo=flask" />
+  <img src="https://img.shields.io/badge/React%20Native-Expo-61DAFB?logo=react" />
+  <img src="https://img.shields.io/badge/License-MIT-green" />
+</p>
 
-## Get started
+> An AI-powered Rice Grain Classification System built using Deep Learning and Computer Vision, developed during a Research Internship at the **Indian Institute of Technology (BHU), Varanasi**.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## 📌 Overview
 
-2. Start the app
+**Annapurna AI** identifies rice grain varieties from images using a trained deep learning model. The project combines a **PyTorch-based image classifier**, a **Flask REST API** backend for inference, and a **React Native (Expo)** mobile app for real-time, on-device predictions.
 
-   ```bash
-   npx expo start
-   ```
+This project was built during a Research Internship at the **Visual Computing and Analytics (VCA) Lab, IIT (BHU) Varanasi**, under the guidance of **Dr. Indra Deep Mastan**.
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## ✨ Features
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- 🌾 Classifies multiple rice varieties from grain images
+- 🧠 Deep learning model built with PyTorch
+- 📷 Image preprocessing & data augmentation pipeline
+- ⚡ Flask REST API for serving model predictions
+- 📱 Cross-platform mobile app (iOS/Android/Web) built with React Native + Expo
+- 📊 Real-time inference with confidence scores
 
-## Get a fresh project
+---
 
-When you're ready, run:
+## 🖼️ Demo
 
-```bash
-npm run reset-project
+<!--
+  Add screenshots or a screen-recording GIF here once available, e.g.:
+  ![App Demo](assets/demo.gif)
+  ![Screenshot 1](assets/screenshot-home.png)
+-->
+*Screenshots and a demo GIF coming soon — see [Roadmap](#-roadmap).*
+
+---
+
+## 🛠 Tech Stack
+
+| Layer        | Technology                          |
+|--------------|--------------------------------------|
+| AI / ML      | Python, PyTorch, NumPy, OpenCV       |
+| Backend      | Flask, REST API                      |
+| Mobile App   | React Native, Expo, TypeScript       |
+| Tooling      | Git, GitHub, VS Code                 |
+
+---
+
+## 📂 Project Structure
+
+```
+rice-classifier/
+├── assets/            # Images, icons, and static assets
+├── scripts/           # Utility / setup scripts
+├── src/                # React Native app source code
+│   └── app/            # Screens and app entry points
+├── model/              # (Add) PyTorch model + training code
+├── server/             # (Add) Flask REST API backend
+├── app.json
+├── package.json
+├── tsconfig.json
+├── LICENSE
+└── README.md
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+> **Note:** The model training code and Flask API are being organized into this repository — see [Roadmap](#-roadmap).
 
-### Other setup steps
+---
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## 🚀 Getting Started
 
-## Learn more
+### Prerequisites
+- Node.js (v18+) and npm
+- Python 3.10+ (for the ML backend)
+- Expo CLI (`npm install -g expo-cli`)
 
-To learn more about developing your project with Expo, look at the following resources:
+### Clone the repository
+```bash
+git clone https://github.com/Itsmeankita/rice-classifier.git
+cd rice-classifier
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Run the mobile app
+```bash
+npm install
+npx expo start
+```
 
-## Join the community
+### Run the backend (once added)
+```bash
+cd server
+pip install -r requirements.txt
+python app.py
+```
 
-Join our community of developers creating universal apps.
+---
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 🎯 Research Internship Context
+
+| | |
+|---|---|
+| 📍 **Institution** | Indian Institute of Technology (BHU), Varanasi |
+| 🏢 **Lab** | Visual Computing and Analytics (VCA) Lab |
+| 👨‍🏫 **Supervisor** | Dr. Indra Deep Mastan |
+| 📅 **Duration** | May 2026 – July 2026 |
+
+---
+
+## 📈 Key Contributions
+
+- Designed and trained a deep learning model for rice grain classification
+- Built an image preprocessing and augmentation pipeline
+- Developed a Flask REST API to serve model predictions
+- Built a cross-platform React Native mobile app for real-time use
+- Integrated the trained AI model into a working, end-to-end application
+
+---
+
+## 🗺 Roadmap
+
+- [ ] Add PyTorch model training code (`model/`)
+- [ ] Add Flask backend API code (`server/`)
+- [ ] Add `requirements.txt` for Python dependencies
+- [ ] Add dataset details / sample images
+- [ ] Add demo GIF and screenshots
+- [ ] Add unit tests for API and model inference
+- [ ] Deploy backend (e.g., Render/Railway) and link a live demo
+
+---
+
+## 🎓 Author
+
+**Ankita Kumari**
+Final Year B.Tech, Computer Science & Engineering
+
+- 📧 Email: ankita879731@gmail.com
+- 🔗 LinkedIn: [ankita-kumari-9540b5322](https://www.linkedin.com/in/ankita-kumari-9540b5322)
+- 🐙 GitHub: [@Itsmeankita](https://github.com/Itsmeankita)
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
