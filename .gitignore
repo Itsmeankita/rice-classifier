@@ -41,3 +41,9 @@ example
 # generated native folders
 /ios
 /android
+
+rice-model-server/venv/
+rice-model-server/__pycache__/
+rice-model-server/*.pyc
+
+rice-model-server/*.pth
