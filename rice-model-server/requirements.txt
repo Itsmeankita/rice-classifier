@@ -4,3 +4,6 @@ fastapi
 uvicorn[standard]
 python-multipart
 pillow
+numpy
+scipy
+opencv-python-headless

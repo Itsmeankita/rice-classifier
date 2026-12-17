@@ -1,3 +1,4 @@
+import MixedTab from '@/components/mixed-tab';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as ImagePicker from 'expo-image-picker';
@@ -91,6 +92,7 @@ const STAGES = [
 
 const TABS = [
   { key: 'scan', label: 'Scan', icon: 'scan-outline' },
+  { key: 'mixed', label: 'Mixed', icon: 'layers-outline' },
   { key: 'registry', label: 'Registry', icon: 'list-outline' },
   { key: 'dashboard', label: 'Insights', icon: 'bar-chart-outline' },
   { key: 'history', label: 'History', icon: 'time-outline' },
@@ -1177,6 +1179,17 @@ export default function RiceClassifierScreen() {
               <View style={{ height: 8 }} />
             </>
           )}
+
+          {/* ---------------- MIXED TAB ---------------- */}
+          {/* Always mounted (only hidden) so a running scan and its result survive tab switches. */}
+          <View style={tab === 'mixed' ? undefined : { display: 'none' }}>
+            <MixedTab
+              palette={palette}
+              serverUrl={settings.serverUrl}
+              classNames={BASE_CLASSES.map((c) => c.name)}
+              defaultThreshold={settings.confidenceThreshold}
+            />
+          </View>
 
           {/* ---------------- REGISTRY TAB ---------------- */}
           {tab === 'registry' && (
